@@ -1,0 +1,65 @@
+Gor Topsakalyan
+
+My project is a Hotel Management System written in C++.
+The program has two types of users: Guest and Admin.
+A guest can enter their name and passport number, choose Room or Cottage, choose Standard or Luxury, 
+enter the number of bedrooms and check-in/check-out dates, and request a booking.
+The program searches for a matching room and checks whether it is already booked for overlapping dates.
+If a suitable room is available, the booking is made and saved. Otherwise, the program displays that no matching room is available.
+The administrator can add rooms, remove rooms, display all rooms, and change the admin password. 
+The main menu allows the user to choose Guest, Admin, or Exit.
+
+
+I used Inheritance like this :
+        Person
+       /     |
+    Guest    Admin(Employee)
+
+
+        Room
+        /    |
+Standard Room  Cottage
+    /               \
+Luxury room     Luxury Cottage
+
+
+Person and Room are abstract classes. 
+They contain pure virtual functions, so we cannot create objects directly from these classes.
+We create objects of their child classes instead.
+
+
+I also used .txt as small simple database for storing rooms bookings and admins password 
+
+i also write some validations 
+for example the guest passport must be 2letters and 6digits
+or checkout date must be far then check in adn also it checks date overlaps in bookng if it is same room.
+
+
+i also used other 2 principles of OOP` 
+
+Encapsulation
+In my project, information is stored inside classes:
+- Person stores common person information.
+- Room stores common room information.
+- Booking stores information about one reservation.
+- Hotel contains functions for managing rooms and bookings.
+
+
+Polymorphism
+In my project, Hotel stores rooms using Room pointers:
+Room** rooms;
+
+These pointers can point to StandardRoom, LuxuryRoom, Cottage, or LuxuryCottage objects.
+
+When the program calls a virtual function such as displayInfo() or saveToFile() through a Room pointer,
+It calls the implementation belonging to the real object.
+
+
+
+here is how to compile code
+
+g++ -std=c++17 -Wall -Wextra -pedantic -Ih main.cpp Hotel.cpp Class_cpps/Person.cpp Class_cpps/Guest.cpp Class_cpps/Employee.cpp Class_cpps/Room.cpp Class_cpps/StandardRoom.cpp Class_cpps/LuxuryRoom.cpp Class_cpps/Cottage.cpp Class_cpps/LuxuryCottage.cpp Class_cpps/Booking.cpp -o hotel.exe
+
+.\hotel.exe
+
+admin password is admin123 but it can be changed.
